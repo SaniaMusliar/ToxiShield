@@ -2,33 +2,30 @@
 
 **AI-Powered Multilingual Cyberbullying Detection Browser Extension**
 
-ToxiShield is an AI-powered browser extension designed to detect toxic comments on social media platforms in real time using a fine-tuned Transformer model. The extension automatically blurs harmful comments, displays their toxicity score and severity level, and allows users to reveal or hide the content when needed. An integrated admin dashboard enables administrators to monitor and manage detected comments.
+ToxiShield is an AI-powered browser extension that detects toxic comments on social media platforms in real time using a fine-tuned Transformer model. The extension automatically blurs harmful comments, displays toxicity scores and severity levels, and allows users to reveal or hide detected content. A local administrative dashboard is also provided for monitoring and managing detected comments.
 
 
+# Problem Statement
 
-## Problem Statement
+Online social media platforms contain a significant amount of cyberbullying, hate speech, abusive language, and toxic comments that negatively impact users. Manual moderation is difficult due to the massive volume of user-generated content.
 
-Online social media platforms often contain cyberbullying, hate speech, abusive language, and toxic comments that negatively impact users. Manual moderation is difficult due to the large volume of content.
-
-ToxiShield addresses this problem by automatically detecting toxic comments using an AI model and reducing users' exposure to harmful content while still giving them control over what they choose to view.
+ToxiShield addresses this problem by automatically detecting toxic comments using Artificial Intelligence and reducing users' exposure to harmful content while still giving them complete control over what they choose to view.
 
 
-## Features
+# Features
 
 * Real-time toxic comment detection
 * AI-powered multilingual text classification
 * Automatic blurring of toxic comments
-* View/Hide toggle for detected comments
+* View / Hide toggle for blurred comments
 * Toxicity percentage and severity level display
-* Admin dashboard for monitoring detected comments
-* Export comments as CSV
+* Local admin dashboard for monitoring detected comments
+* Export detected comments as CSV
 * Support for multiple social media platforms
 
+# Project Architecture
 
-
-## Project Architecture
-
-
+```text
                    Social Media Platform
                             │
                             ▼
@@ -37,14 +34,19 @@ ToxiShield addresses this problem by automatically detecting toxic comments usin
                             ▼
           Hugging Face Prediction API (AI Model)
                             │
-           ┌────────────────┴───────────────┐
-           │                                │
-           ▼                                ▼
-   Blur toxic comment              Store prediction
-   Show toxicity score             in Admin Dashboard
+            ┌───────────────┴───────────────┐
+            │                               │
+            ▼                               ▼
+    Blur toxic comment          Display toxicity score
+            │
+            ▼
+(Optional)
+Local Admin Dashboard
+(Stores detected comments when running)
 
 
-## Project Structure
+# Project Structure
+
 
 TOXISHIELD/
 
@@ -60,8 +62,6 @@ TOXISHIELD/
 │   │   ├── .env.example
 │   │   └── ...
 │   │
-│   ├── toxishield-model/
-│   ├── toxishield1/
 │   ├── content.js
 │   ├── manifest.json
 │   └── train.py
@@ -70,36 +70,35 @@ TOXISHIELD/
 ├── LICENSE
 └── README.md
 
+# Tech Stack
 
-## Tech Stack
-
-### Frontend
+## Frontend
 
 * JavaScript
 * HTML
 * CSS
 * Chrome Extension (Manifest V3)
 
-### Backend
+## Backend
 
 * Python
 * Flask
 * Flask-CORS
 * SQLite
 
-### Machine Learning
+## Machine Learning
 
 * PyTorch
 * Hugging Face Transformers
 * Fine-tuned Transformer Model
 
-### Hosting
+## Deployment
 
-* Hugging Face Model Hub
-* Hugging Face Spaces
-* Render (Admin Dashboard)
+* Hugging Face Model Hub (Model Hosting)
+* Hugging Face Spaces (Inference API)
+* Local Flask Server (Admin Dashboard)
 
-## AI Model & API
+# AI Model & API
 
 The trained model and inference API are hosted on Hugging Face.
 
@@ -107,96 +106,153 @@ Model Repository - https://huggingface.co/VishakhaST/toxishield_model
 
 Inference API    - https://huggingface.co/spaces/VishakhaST/toxishield1
 
-The browser extension communicates with the hosted API for real-time toxicity prediction.
+The browser extension communicates with the hosted Hugging Face API to perform real-time toxicity prediction.
 
-## Installation
+# Requirements
 
-### Clone the Repository
+* Python 3.10 or later
+* Google Chrome
+* Internet connection (required for Hugging Face inference)
 
+# Installation
 
-git clone https://github.com/<your-username>/ToxiShield.git
+## Clone the Repository
+
+git clone https://github.com/SaniaMusliar/ToxiShield.git
+
 cd ToxiShield
 
+## Create a Virtual Environment
 
-### Create a Virtual Environment
-
-**Windows**
-
+### Windows
 
 python -m venv venv
+
 venv\Scripts\activate
 
-**Linux / macOS**
+
+### Linux / macOS
 
 
 python3 -m venv venv
+
 source venv/bin/activate
 
+## Install Dependencies
 
-### Install Dependencies
+
+cd Extension/admin
 
 pip install -r requirements.txt
 
-### Configure Environment Variables
 
-Create a `.env` file inside `Extension/admin`.
+## Configure Environment Variables
+
+Create a file named
+
+.env
+
+inside
+
+Extension/admin
+
+using the provided
+
+.env.example
 
 Example:
+
 
 SECRET_KEY=your_secret_key
 ADMIN_USER=admin
 ADMIN_PASSWORD=your_password
 
-
-### Create the Database
-
+## Create the Database
 
 python create_db.py
 
-
-### Run the Admin Dashboard
-
+## Start the Admin Dashboard
 
 python admin_app.py
 
-Open:
+Open your browser and navigate to
 
 http://127.0.0.1:5001
 
+The dashboard is intended for local administrative use.
 
+# Browser Extension Setup
 
+1. Open Google Chrome.
+2. Navigate to:
 
-## Browser Extension
+chrome://extensions/
 
-1. Open Chrome.
-2. Navigate to `chrome://extensions/`.
 3. Enable **Developer Mode**.
 4. Click **Load unpacked**.
-5. Select the `Extension` folder.
+5. Select the **Extension** folder.
 
+The extension is now ready to use.
 
-## Hugging Face API
+# Hugging Face API
 
-The toxicity prediction model is hosted on Hugging Face Spaces.
+The browser extension sends detected comments to the hosted Hugging Face prediction API.
 
-The browser extension sends detected comments to the prediction API and receives:
+The API returns:
 
 * Toxic / Neutral classification
 * Toxicity percentage
-* Toxicity level (Low / Medium / High)
+* Toxicity severity level
 
-## Admin Dashboard
+If the local admin dashboard is running, detected comments are also stored for administrative review.
 
-The dashboard provides:
+# Admin Dashboard
 
-* Total detected comments
-* Toxic and neutral comment statistics
-* Filter comments
+The admin dashboard is designed as a local administrative tool and is **not intended for public deployment**.
+
+It provides:
+
+* Dashboard statistics
+* Toxic and neutral comment counts
+* Comment filtering
 * Delete comments
 * Export comments as CSV
 * Clear stored comments
 
+When the dashboard is not running, the browser extension continues to perform toxicity detection normally using the Hugging Face API, but detected comments are not stored locally.
 
-## License
+# Dataset
 
-This project is licensed under the MIT License.
+The dataset included in this repository was independently created and annotated by the project team for academic and research purposes.
+
+To ensure consistency with established toxic language classification research, the annotation framework follows label definitions and taxonomy inspired by the Jigsaw Toxic Comment Classification challenge. However, the data samples, annotations, and toxicity scoring used in this project were independently created by the project team and are **not copied from or derived from the original Jigsaw dataset**.
+
+A custom weighted scoring methodology was developed to assign toxicity levels and generate the final labels used for model training.
+
+This dataset is intended solely for educational and research purposes as part of the ToxiShield project.
+
+# Acknowledgements
+
+This project was developed for academic purposes.
+
+The annotation methodology and toxicity label taxonomy were informed by publicly available research and documentation, including the Jigsaw Toxic Comment Classification challenge, which served as a reference for defining toxicity categories.
+
+No original Jigsaw dataset content is redistributed as part of this repository. All datasets, source code, and project-specific annotations included in this repository were independently created by the project team unless otherwise stated.
+
+This project also makes use of the following open-source technologies:
+
+* Hugging Face Transformers
+* PyTorch
+* Flask
+* Chrome Extensions API
+
+# Team
+
+* Sania Musliar
+* Vishakha Talele
+* Navya Roshni
+* Tanaya Deshmukh
+
+# License
+
+This project is licensed under the MIT License. See the `LICENSE` file for details.
